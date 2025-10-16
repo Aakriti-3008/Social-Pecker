@@ -523,32 +523,87 @@ const styles = {
     border: '1px solid rgba(255, 255, 255, 0.2)',
     cursor: 'pointer'
   },
-  heroImage: {
+  heroVisual: {
     position: 'relative',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: '400px'
-  },
-  floatingCard: {
-    padding: '32px',
+    height: '600px',
     display: 'flex',
     alignItems: 'center',
-    gap: '20px',
-    animation: 'float 3s ease-in-out infinite'
+    justifyContent: 'center'
   },
-  cardText: {
-    display: 'flex',
-    flexDirection: 'column'
+  featureShowcase: {
+    position: 'relative',
+    width: '100%',
+    height: '100%'
   },
-  cardTitle: {
-    fontSize: '36px',
-    fontWeight: '700',
-    color: '#4F9CF9'
+  showcaseCard: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    width: '100%',
+    maxWidth: '500px',
+    transition: 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)',
+    overflow: 'hidden',
+    borderRadius: '24px'
   },
-  cardSubtitle: {
+  showcaseImage: {
+    width: '100%',
+    height: '280px',
+    objectFit: 'cover',
+    borderRadius: '24px 24px 0 0'
+  },
+  showcaseContent: {
+    padding: '24px',
+    background: 'rgba(10, 15, 28, 0.6)',
+    backdropFilter: 'blur(20px)'
+  },
+  showcaseTitle: {
+    fontSize: '20px',
+    fontWeight: '600',
+    color: '#E8EDF4',
+    marginBottom: '8px'
+  },
+  showcaseDesc: {
     fontSize: '14px',
-    color: '#A8B3CF'
+    color: '#A8B3CF',
+    lineHeight: '1.5'
+  },
+  floatingStats: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    pointerEvents: 'none'
+  },
+  floatingCard1: {
+    position: 'absolute',
+    top: '10%',
+    left: '-5%',
+    padding: '20px 24px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '16px',
+    animation: 'float 4s ease-in-out infinite'
+  },
+  floatingCard2: {
+    position: 'absolute',
+    bottom: '15%',
+    right: '-5%',
+    padding: '20px 24px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '16px',
+    animation: 'float 5s ease-in-out infinite reverse'
+  },
+  floatValue: {
+    fontSize: '24px',
+    fontWeight: '700',
+    color: '#E8EDF4',
+    lineHeight: '1'
+  },
+  floatLabel: {
+    fontSize: '12px',
+    color: '#A8B3CF',
+    marginTop: '4px'
   },
   features: {
     maxWidth: '1200px',
