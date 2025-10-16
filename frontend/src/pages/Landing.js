@@ -324,9 +324,52 @@ const Landing = () => {
 const styles = {
   container: {
     minHeight: '100vh',
-    background: 'linear-gradient(180deg, #0A0F1C 0%, #141B2E 50%, #1A1F2E 100%)',
+    background: '#0A0F1C',
     position: 'relative',
     overflow: 'hidden'
+  },
+  bgAnimation: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    overflow: 'hidden',
+    zIndex: 0,
+    opacity: 0.4
+  },
+  blob1: {
+    position: 'absolute',
+    top: '-20%',
+    left: '-10%',
+    width: '600px',
+    height: '600px',
+    background: 'radial-gradient(circle, rgba(79, 156, 249, 0.3) 0%, transparent 70%)',
+    borderRadius: '50%',
+    filter: 'blur(60px)',
+    animation: 'float 20s ease-in-out infinite'
+  },
+  blob2: {
+    position: 'absolute',
+    top: '40%',
+    right: '-10%',
+    width: '700px',
+    height: '700px',
+    background: 'radial-gradient(circle, rgba(157, 80, 255, 0.3) 0%, transparent 70%)',
+    borderRadius: '50%',
+    filter: 'blur(60px)',
+    animation: 'float 25s ease-in-out infinite reverse'
+  },
+  blob3: {
+    position: 'absolute',
+    bottom: '-20%',
+    left: '30%',
+    width: '500px',
+    height: '500px',
+    background: 'radial-gradient(circle, rgba(255, 107, 157, 0.25) 0%, transparent 70%)',
+    borderRadius: '50%',
+    filter: 'blur(60px)',
+    animation: 'float 30s ease-in-out infinite'
   },
   nav: {
     position: 'fixed',
