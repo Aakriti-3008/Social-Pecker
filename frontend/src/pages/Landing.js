@@ -377,7 +377,7 @@ const styles = {
     left: 0,
     right: 0,
     zIndex: 1000,
-    background: 'rgba(10, 15, 28, 0.8)',
+    background: 'rgba(10, 15, 28, 0.95)',
     backdropFilter: 'blur(20px)',
     borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
     padding: '20px 0'
