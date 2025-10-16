@@ -661,28 +661,32 @@ const styles = {
   },
   featuresGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+    gridTemplateColumns: 'repeat(3, 1fr)',
     gap: '32px'
   },
   featureCard: {
     padding: '40px',
     display: 'flex',
     flexDirection: 'column',
-    gap: '16px'
+    gap: '16px',
+    position: 'relative',
+    overflow: 'hidden',
+    transition: 'all 0.3s'
   },
   featureIcon: {
-    color: '#4F9CF9',
-    marginBottom: '8px'
+    marginBottom: '8px',
+    transition: 'transform 0.3s'
   },
   featureTitle: {
-    fontSize: '24px',
+    fontSize: '22px',
     fontWeight: '600',
-    color: '#E8EDF4'
+    color: '#E8EDF4',
+    marginBottom: '8px'
   },
   featureDesc: {
-    fontSize: '16px',
+    fontSize: '15px',
     color: '#A8B3CF',
-    lineHeight: '1.6'
+    lineHeight: '1.7'
   },
   stepsSection: {
     maxWidth: '1000px',
