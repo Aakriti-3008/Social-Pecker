@@ -117,3 +117,22 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-5px);
   box-shadow: 0 12px 40px rgba(79, 156, 249, 0.2);
 }
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(79, 156, 249, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(79, 156, 249, 0.6);
+  }
+}
