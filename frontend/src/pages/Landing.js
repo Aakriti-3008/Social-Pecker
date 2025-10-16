@@ -125,6 +125,13 @@ const Landing = () => {
 
   return (
     <div className="landing-page" style={styles.container}>
+      {/* Animated Background */}
+      <div style={styles.bgAnimation}>
+        <div style={styles.blob1}></div>
+        <div style={styles.blob2}></div>
+        <div style={styles.blob3}></div>
+      </div>
+
       {/* Navigation */}
       <nav style={styles.nav} data-testid="landing-nav">
         <div style={styles.navContent}>
@@ -145,13 +152,18 @@ const Landing = () => {
       {/* Hero Section */}
       <section style={styles.hero} data-testid="hero-section">
         <div style={styles.heroContent}>
+          <div style={styles.badge}>
+            <Sparkles className="w-4 h-4" style={{color: '#4F9CF9'}} />
+            <span>Trusted by 50K+ Instagram Creators</span>
+          </div>
           <h1 style={styles.heroTitle} data-testid="hero-title">
-            Dominate Instagram with
-            <span className="gradient-text"> AI-Powered Insights</span>
+            Grow Your Instagram
+            <br />
+            <span className="gradient-text">10x Faster with AI</span>
           </h1>
           <p style={styles.heroSubtitle} data-testid="hero-subtitle">
-            Transform your Instagram presence with real-time analytics, AI-generated scripts,
-            and data-driven strategies that put you ahead of 85% of creators.
+            The all-in-one platform that combines real-time analytics, AI-powered content generation,
+            and trending insights to skyrocket your Instagram growth.
           </p>
           <div style={styles.heroButtons}>
             <Button 
@@ -168,24 +180,85 @@ const Landing = () => {
               style={styles.secondaryButton}
               data-testid="learn-more-btn"
             >
-              Learn More
+              Watch Demo <Play className="ml-2 w-5 h-5" />
             </Button>
           </div>
+          
+          {/* Stats Bar */}
+          <div style={styles.statsBar}>
+            {stats.map((stat, index) => (
+              <div key={index} style={styles.statItem}>
+                <div style={styles.statIcon}>{stat.icon}</div>
+                <div>
+                  <div style={styles.statValue}>{stat.value}</div>
+                  <div style={styles.statLabel}>{stat.label}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div style={styles.heroImage} data-testid="hero-visual">
-          <div style={styles.floatingCard} className="glass">
-            <TrendingUp className="w-12 h-12" style={{color: '#4F9CF9'}} />
-            <div style={styles.cardText}>
-              <div style={styles.cardTitle}>+245%</div>
-              <div style={styles.cardSubtitle}>Engagement Growth</div>
+        
+        <div style={styles.heroVisual} data-testid="hero-visual">
+          {/* Animated Feature Cards */}
+          <div style={styles.featureShowcase}>
+            {showcaseFeatures.map((feature, index) => (
+              <div 
+                key={index}
+                style={{
+                  ...styles.showcaseCard,
+                  opacity: activeFeature === index ? 1 : 0,
+                  transform: activeFeature === index ? 'translateY(0)' : 'translateY(20px)'
+                }}
+                className="glass"
+              >
+                <img src={feature.image} alt={feature.title} style={styles.showcaseImage} />
+                <div style={styles.showcaseContent}>
+                  <h3 style={styles.showcaseTitle}>{feature.title}</h3>
+                  <p style={styles.showcaseDesc}>{feature.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          {/* Floating Stats */}
+          <div style={styles.floatingStats}>
+            <div style={styles.floatingCard1} className="glass">
+              <TrendingUp className="w-8 h-8" style={{color: '#4F9CF9'}} />
+              <div>
+                <div style={styles.floatValue}>+245%</div>
+                <div style={styles.floatLabel}>Engagement</div>
+              </div>
             </div>
+            <div style={styles.floatingCard2} className="glass">
+              <Heart className="w-8 h-8" style={{color: '#FF6B9D'}} />
+              <div>
+                <div style={styles.floatValue}>8.5%</div>
+                <div style={styles.floatLabel}>Avg. Rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section style={styles.benefitsSection} data-testid="benefits-section">
+        <div style={styles.benefitsContent}>
+          <h2 style={styles.sectionTitle}>Why Creators Choose SocialPecker</h2>
+          <div style={styles.benefitsGrid}>
+            {benefits.map((benefit, index) => (
+              <div key={index} style={styles.benefitItem} data-testid={`benefit-${index}`}>
+                <Check className="w-5 h-5" style={{color: '#4F9CF9', flexShrink: 0}} />
+                <span>{benefit}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Features Section */}
       <section id="features" style={styles.features} data-testid="features-section">
-        <h2 style={styles.sectionTitle} data-testid="features-title">Everything You Need to Succeed</h2>
+        <h2 style={styles.sectionTitle} data-testid="features-title">Powerful Features for Instagram Growth</h2>
+        <p style={styles.sectionSubtitle}>Everything you need to dominate Instagram in one platform</p>
         <div style={styles.featuresGrid}>
           {features.map((feature, index) => (
             <div 
@@ -194,7 +267,7 @@ const Landing = () => {
               className="glass card-hover"
               data-testid={`feature-card-${index}`}
             >
-              <div style={styles.featureIcon}>{feature.icon}</div>
+              <div style={{...styles.featureIcon, color: feature.color}}>{feature.icon}</div>
               <h3 style={styles.featureTitle}>{feature.title}</h3>
               <p style={styles.featureDesc}>{feature.description}</p>
             </div>
