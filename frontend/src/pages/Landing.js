@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
-import { ArrowRight, TrendingUp, Zap, Calendar, Target, BarChart3, Sparkles } from 'lucide-react';
+import { ArrowRight, TrendingUp, Zap, Calendar, Target, BarChart3, Sparkles, Users, Heart, Eye, Play, Check, Star } from 'lucide-react';
 
 const Landing = () => {
   const navigate = useNavigate();
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [activeFeature, setActiveFeature] = useState(0);
 
   const handleGetStarted = () => {
     // Simulate Instagram OAuth
@@ -14,36 +15,74 @@ const Landing = () => {
     navigate('/dashboard');
   };
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveFeature((prev) => (prev + 1) % 3);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const stats = [
+    { icon: <Users className="w-6 h-6" />, value: "50K+", label: "Active Users" },
+    { icon: <TrendingUp className="w-6 h-6" />, value: "2M+", label: "Content Created" },
+    { icon: <Heart className="w-6 h-6" />, value: "95%", label: "Satisfaction Rate" },
+    { icon: <Star className="w-6 h-6" />, value: "4.9/5", label: "User Rating" }
+  ];
+
   const features = [
     {
       icon: <BarChart3 className="w-8 h-8" />,
-      title: "Profile Analytics",
-      description: "Track followers, engagement, and growth in real-time"
+      title: "Real-Time Analytics",
+      description: "Track followers, engagement, and growth with live Instagram data",
+      color: "#4F9CF9"
     },
     {
       icon: <Sparkles className="w-8 h-8" />,
       title: "AI Script Generator",
-      description: "Generate viral reel scripts analyzing top creators"
+      description: "Generate viral reel scripts by analyzing top creators' styles",
+      color: "#9D50FF"
     },
     {
       icon: <TrendingUp className="w-8 h-8" />,
-      title: "Trending Content",
-      description: "Discover trending reels, audios, and hashtags"
+      title: "Trending Discovery",
+      description: "Stay ahead with trending reels, audios, and hashtags",
+      color: "#FF6B9D"
     },
     {
       icon: <Zap className="w-8 h-8" />,
       title: "Caption Generator",
-      description: "Create engaging captions with strategic hashtags"
+      description: "Create 5 unique captions with strategic hashtags instantly",
+      color: "#FFC107"
     },
     {
       icon: <Calendar className="w-8 h-8" />,
-      title: "Content Calendar",
-      description: "Schedule and manage your content effortlessly"
+      title: "Smart Scheduler",
+      description: "Post at optimal times for maximum engagement",
+      color: "#4CAF50"
     },
     {
       icon: <Target className="w-8 h-8" />,
-      title: "Competitor Analysis",
-      description: "Analyze competitors and stay ahead of the game"
+      title: "Competitor Insights",
+      description: "Analyze competitors and learn winning strategies",
+      color: "#FF5722"
+    }
+  ];
+
+  const showcaseFeatures = [
+    {
+      title: "AI-Powered Script Generation",
+      description: "Analyze any creator's style and generate scripts that match their tone",
+      image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop"
+    },
+    {
+      title: "Real-Time Trending Content",
+      description: "Discover what's going viral right now and jump on trends early",
+      image: "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=600&h=400&fit=crop"
+    },
+    {
+      title: "Smart Analytics Dashboard",
+      description: "Beautiful charts and insights to track your Instagram growth",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop"
     }
   ];
 
@@ -73,6 +112,15 @@ const Landing = () => {
       title: "Track growth and optimize strategy",
       description: "Monitor analytics and refine your approach"
     }
+  ];
+
+  const benefits = [
+    "Save 10+ hours per week on content creation",
+    "Increase engagement by up to 245%",
+    "Never run out of content ideas",
+    "Post at the perfect time every time",
+    "Outperform 85% of Instagram creators",
+    "Get insights from top creators"
   ];
 
   return (
