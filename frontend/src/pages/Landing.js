@@ -605,17 +605,59 @@ const styles = {
     color: '#A8B3CF',
     marginTop: '4px'
   },
-  features: {
+  benefitsSection: {
     maxWidth: '1200px',
     margin: '0 auto',
-    padding: '80px 24px'
+    padding: '80px 24px',
+    position: 'relative',
+    zIndex: 1
+  },
+  benefitsContent: {
+    textAlign: 'center'
+  },
+  benefitsGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(2, 1fr)',
+    gap: '20px',
+    maxWidth: '800px',
+    margin: '0 auto'
+  },
+  benefitItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+    padding: '16px 20px',
+    background: 'rgba(255, 255, 255, 0.03)',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    borderRadius: '12px',
+    fontSize: '15px',
+    color: '#E8EDF4',
+    textAlign: 'left',
+    transition: 'all 0.3s',
+    cursor: 'default'
+  },
+  features: {
+    maxWidth: '1400px',
+    margin: '0 auto',
+    padding: '100px 24px',
+    position: 'relative',
+    zIndex: 1
   },
   sectionTitle: {
     fontSize: '48px',
     fontWeight: '700',
     textAlign: 'center',
+    marginBottom: '16px',
+    color: '#E8EDF4',
+    letterSpacing: '-0.02em'
+  },
+  sectionSubtitle: {
+    fontSize: '18px',
+    textAlign: 'center',
+    color: '#A8B3CF',
     marginBottom: '60px',
-    color: '#E8EDF4'
+    maxWidth: '600px',
+    margin: '0 auto 60px'
   },
   featuresGrid: {
     display: 'grid',
