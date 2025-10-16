@@ -1,0 +1,467 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '../components/ui/button';
+import { ArrowRight, TrendingUp, Zap, Calendar, Target, BarChart3, Sparkles } from 'lucide-react';
+
+const Landing = () => {
+  const navigate = useNavigate();
+  const [showAuthModal, setShowAuthModal] = useState(false);
+
+  const handleGetStarted = () => {
+    // Simulate Instagram OAuth
+    localStorage.setItem('user_id', 'demo_user_123');
+    localStorage.setItem('instagram_username', 'demo_user');
+    navigate('/dashboard');
+  };
+
+  const features = [
+    {
+      icon: <BarChart3 className="w-8 h-8" />,
+      title: "Profile Analytics",
+      description: "Track followers, engagement, and growth in real-time"
+    },
+    {
+      icon: <Sparkles className="w-8 h-8" />,
+      title: "AI Script Generator",
+      description: "Generate viral reel scripts analyzing top creators"
+    },
+    {
+      icon: <TrendingUp className="w-8 h-8" />,
+      title: "Trending Content",
+      description: "Discover trending reels, audios, and hashtags"
+    },
+    {
+      icon: <Zap className="w-8 h-8" />,
+      title: "Caption Generator",
+      description: "Create engaging captions with strategic hashtags"
+    },
+    {
+      icon: <Calendar className="w-8 h-8" />,
+      title: "Content Calendar",
+      description: "Schedule and manage your content effortlessly"
+    },
+    {
+      icon: <Target className="w-8 h-8" />,
+      title: "Competitor Analysis",
+      description: "Analyze competitors and stay ahead of the game"
+    }
+  ];
+
+  const steps = [
+    {
+      number: "1",
+      title: "Connect your Instagram account",
+      description: "Securely link your Instagram profile in seconds"
+    },
+    {
+      number: "2",
+      title: "Set your niche and content goals",
+      description: "Define your target audience and content strategy"
+    },
+    {
+      number: "3",
+      title: "Get personalized Reel and Post ideas",
+      description: "AI-powered suggestions tailored to your style"
+    },
+    {
+      number: "4",
+      title: "Create and schedule your content",
+      description: "Generate captions, scripts, and plan your posts"
+    },
+    {
+      number: "5",
+      title: "Track growth and optimize strategy",
+      description: "Monitor analytics and refine your approach"
+    }
+  ];
+
+  return (
+    <div className="landing-page" style={styles.container}>
+      {/* Navigation */}
+      <nav style={styles.nav} data-testid="landing-nav">
+        <div style={styles.navContent}>
+          <div style={styles.logoContainer}>
+            <img src="/logo.png" alt="SocialPecker" style={styles.logo} data-testid="brand-logo" />
+            <span style={styles.brandName} data-testid="brand-name">SocialPecker</span>
+          </div>
+          <Button 
+            onClick={handleGetStarted} 
+            style={styles.navButton}
+            data-testid="nav-get-started-btn"
+          >
+            Get Started <ArrowRight className="ml-2 w-4 h-4" />
+          </Button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section style={styles.hero} data-testid="hero-section">
+        <div style={styles.heroContent}>
+          <h1 style={styles.heroTitle} data-testid="hero-title">
+            Dominate Instagram with
+            <span className="gradient-text"> AI-Powered Insights</span>
+          </h1>
+          <p style={styles.heroSubtitle} data-testid="hero-subtitle">
+            Transform your Instagram presence with real-time analytics, AI-generated scripts,
+            and data-driven strategies that put you ahead of 85% of creators.
+          </p>
+          <div style={styles.heroButtons}>
+            <Button 
+              onClick={handleGetStarted} 
+              className="btn-primary"
+              style={styles.primaryButton}
+              data-testid="hero-get-started-btn"
+            >
+              Start Free Trial <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+            <Button 
+              onClick={() => document.getElementById('features').scrollIntoView({ behavior: 'smooth' })}
+              className="btn-secondary"
+              style={styles.secondaryButton}
+              data-testid="learn-more-btn"
+            >
+              Learn More
+            </Button>
+          </div>
+        </div>
+        <div style={styles.heroImage} data-testid="hero-visual">
+          <div style={styles.floatingCard} className="glass">
+            <TrendingUp className="w-12 h-12" style={{color: '#4F9CF9'}} />
+            <div style={styles.cardText}>
+              <div style={styles.cardTitle}>+245%</div>
+              <div style={styles.cardSubtitle}>Engagement Growth</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" style={styles.features} data-testid="features-section">
+        <h2 style={styles.sectionTitle} data-testid="features-title">Everything You Need to Succeed</h2>
+        <div style={styles.featuresGrid}>
+          {features.map((feature, index) => (
+            <div 
+              key={index} 
+              style={styles.featureCard} 
+              className="glass card-hover"
+              data-testid={`feature-card-${index}`}
+            >
+              <div style={styles.featureIcon}>{feature.icon}</div>
+              <h3 style={styles.featureTitle}>{feature.title}</h3>
+              <p style={styles.featureDesc}>{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Getting Started Section */}
+      <section style={styles.stepsSection} data-testid="getting-started-section">
+        <h2 style={styles.sectionTitle} data-testid="getting-started-title">
+          Get Started in Minutes
+        </h2>
+        <p style={styles.stepsSubtitle} data-testid="getting-started-subtitle">
+          In just 5 minutes, you'll be on your way to outperforming 85% of Instagram creators. 
+          Here's your roadmap to Instagram success:
+        </p>
+        <div style={styles.stepsContainer}>
+          {steps.map((step, index) => (
+            <div key={index} style={styles.stepCard} className="glass" data-testid={`step-${index}`}>
+              <div style={styles.stepNumber}>{step.number}</div>
+              <div style={styles.stepContent}>
+                <h3 style={styles.stepTitle}>{step.title}</h3>
+                <p style={styles.stepDesc}>{step.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={styles.ctaContainer}>
+          <Button 
+            onClick={handleGetStarted} 
+            className="btn-primary"
+            style={{...styles.primaryButton, fontSize: '18px', padding: '16px 48px'}}
+            data-testid="start-growth-btn"
+          >
+            START YOUR INSTAGRAM GROWTH
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer style={styles.footer} data-testid="footer">
+        <div style={styles.footerContent}>
+          <div style={styles.footerBrand}>
+            <img src="/logo.png" alt="SocialPecker" style={styles.footerLogo} />
+            <span style={styles.footerBrandName}>SocialPecker</span>
+          </div>
+          <p style={styles.footerText}>© 2025 SocialPecker. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+const styles = {
+  container: {
+    minHeight: '100vh',
+    background: 'linear-gradient(180deg, #0A0F1C 0%, #141B2E 50%, #1A1F2E 100%)',
+    position: 'relative',
+    overflow: 'hidden'
+  },
+  nav: {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 1000,
+    background: 'rgba(10, 15, 28, 0.8)',
+    backdropFilter: 'blur(20px)',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+    padding: '20px 0'
+  },
+  navContent: {
+    maxWidth: '1200px',
+    margin: '0 auto',
+    padding: '0 24px',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  logoContainer: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px'
+  },
+  logo: {
+    height: '40px',
+    width: '40px',
+    objectFit: 'contain'
+  },
+  brandName: {
+    fontSize: '24px',
+    fontWeight: '700',
+    color: '#E8EDF4',
+    fontFamily: 'Space Grotesk, sans-serif'
+  },
+  navButton: {
+    background: 'linear-gradient(135deg, #4F9CF9 0%, #3B82F6 100%)',
+    color: 'white',
+    borderRadius: '50px',
+    padding: '10px 24px',
+    fontWeight: '600',
+    border: 'none',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px'
+  },
+  hero: {
+    maxWidth: '1200px',
+    margin: '0 auto',
+    padding: '140px 24px 80px',
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    gap: '60px',
+    alignItems: 'center'
+  },
+  heroContent: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '24px'
+  },
+  heroTitle: {
+    fontSize: '56px',
+    lineHeight: '1.1',
+    fontWeight: '700',
+    color: '#E8EDF4',
+    marginBottom: '16px'
+  },
+  heroSubtitle: {
+    fontSize: '20px',
+    lineHeight: '1.6',
+    color: '#A8B3CF',
+    marginBottom: '16px'
+  },
+  heroButtons: {
+    display: 'flex',
+    gap: '16px',
+    flexWrap: 'wrap'
+  },
+  primaryButton: {
+    background: 'linear-gradient(135deg, #4F9CF9 0%, #3B82F6 100%)',
+    color: 'white',
+    borderRadius: '50px',
+    padding: '14px 32px',
+    fontWeight: '600',
+    fontSize: '16px',
+    border: 'none',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    boxShadow: '0 4px 20px rgba(79, 156, 249, 0.3)'
+  },
+  secondaryButton: {
+    background: 'rgba(255, 255, 255, 0.1)',
+    color: 'white',
+    borderRadius: '50px',
+    padding: '14px 32px',
+    fontWeight: '600',
+    fontSize: '16px',
+    border: '1px solid rgba(255, 255, 255, 0.2)',
+    cursor: 'pointer'
+  },
+  heroImage: {
+    position: 'relative',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '400px'
+  },
+  floatingCard: {
+    padding: '32px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '20px',
+    animation: 'float 3s ease-in-out infinite'
+  },
+  cardText: {
+    display: 'flex',
+    flexDirection: 'column'
+  },
+  cardTitle: {
+    fontSize: '36px',
+    fontWeight: '700',
+    color: '#4F9CF9'
+  },
+  cardSubtitle: {
+    fontSize: '14px',
+    color: '#A8B3CF'
+  },
+  features: {
+    maxWidth: '1200px',
+    margin: '0 auto',
+    padding: '80px 24px'
+  },
+  sectionTitle: {
+    fontSize: '48px',
+    fontWeight: '700',
+    textAlign: 'center',
+    marginBottom: '60px',
+    color: '#E8EDF4'
+  },
+  featuresGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+    gap: '32px'
+  },
+  featureCard: {
+    padding: '40px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px'
+  },
+  featureIcon: {
+    color: '#4F9CF9',
+    marginBottom: '8px'
+  },
+  featureTitle: {
+    fontSize: '24px',
+    fontWeight: '600',
+    color: '#E8EDF4'
+  },
+  featureDesc: {
+    fontSize: '16px',
+    color: '#A8B3CF',
+    lineHeight: '1.6'
+  },
+  stepsSection: {
+    maxWidth: '1000px',
+    margin: '0 auto',
+    padding: '80px 24px'
+  },
+  stepsSubtitle: {
+    fontSize: '18px',
+    textAlign: 'center',
+    color: '#A8B3CF',
+    marginBottom: '60px',
+    lineHeight: '1.6',
+    maxWidth: '800px',
+    margin: '0 auto 60px'
+  },
+  stepsContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '24px'
+  },
+  stepCard: {
+    padding: '32px',
+    display: 'flex',
+    gap: '24px',
+    alignItems: 'center'
+  },
+  stepNumber: {
+    width: '60px',
+    height: '60px',
+    borderRadius: '50%',
+    background: 'linear-gradient(135deg, #4F9CF9 0%, #3B82F6 100%)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontSize: '28px',
+    fontWeight: '700',
+    color: 'white',
+    flexShrink: 0
+  },
+  stepContent: {
+    flex: 1
+  },
+  stepTitle: {
+    fontSize: '22px',
+    fontWeight: '600',
+    color: '#E8EDF4',
+    marginBottom: '8px'
+  },
+  stepDesc: {
+    fontSize: '16px',
+    color: '#A8B3CF',
+    lineHeight: '1.5'
+  },
+  ctaContainer: {
+    display: 'flex',
+    justifyContent: 'center',
+    marginTop: '60px'
+  },
+  footer: {
+    borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+    padding: '40px 24px',
+    marginTop: '80px'
+  },
+  footerContent: {
+    maxWidth: '1200px',
+    margin: '0 auto',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  footerBrand: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px'
+  },
+  footerLogo: {
+    height: '32px',
+    width: '32px',
+    objectFit: 'contain'
+  },
+  footerBrandName: {
+    fontSize: '18px',
+    fontWeight: '600',
+    color: '#E8EDF4'
+  },
+  footerText: {
+    color: '#A8B3CF',
+    fontSize: '14px'
+  }
+};
+
+export default Landing;
