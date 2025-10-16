@@ -419,31 +419,80 @@ const styles = {
     gap: '8px'
   },
   hero: {
-    maxWidth: '1200px',
+    maxWidth: '1400px',
     margin: '0 auto',
-    padding: '140px 24px 80px',
+    padding: '140px 24px 100px',
     display: 'grid',
     gridTemplateColumns: '1fr 1fr',
-    gap: '60px',
-    alignItems: 'center'
+    gap: '80px',
+    alignItems: 'center',
+    position: 'relative',
+    zIndex: 1
   },
   heroContent: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '24px'
+    gap: '32px'
+  },
+  badge: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '8px',
+    padding: '10px 20px',
+    background: 'rgba(79, 156, 249, 0.1)',
+    border: '1px solid rgba(79, 156, 249, 0.3)',
+    borderRadius: '50px',
+    color: '#4F9CF9',
+    fontSize: '14px',
+    fontWeight: '500',
+    width: 'fit-content',
+    animation: 'pulse 2s ease-in-out infinite'
   },
   heroTitle: {
-    fontSize: '56px',
+    fontSize: '64px',
     lineHeight: '1.1',
     fontWeight: '700',
     color: '#E8EDF4',
-    marginBottom: '16px'
+    letterSpacing: '-0.02em'
   },
   heroSubtitle: {
     fontSize: '20px',
-    lineHeight: '1.6',
+    lineHeight: '1.7',
     color: '#A8B3CF',
-    marginBottom: '16px'
+    maxWidth: '540px'
+  },
+  statsBar: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(4, 1fr)',
+    gap: '24px',
+    marginTop: '24px'
+  },
+  statItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px'
+  },
+  statIcon: {
+    width: '40px',
+    height: '40px',
+    borderRadius: '12px',
+    background: 'rgba(79, 156, 249, 0.1)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: '#4F9CF9',
+    flexShrink: 0
+  },
+  statValue: {
+    fontSize: '20px',
+    fontWeight: '700',
+    color: '#E8EDF4',
+    lineHeight: '1'
+  },
+  statLabel: {
+    fontSize: '12px',
+    color: '#A8B3CF',
+    marginTop: '4px'
   },
   heroButtons: {
     display: 'flex',
