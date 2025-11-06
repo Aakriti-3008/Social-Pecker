@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import Sidebar from '../components/Sidebar';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
-import { TrendingUp } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -45,27 +44,27 @@ const Analytics = () => {
 
         {!loading && (
           <>
-            <div style={styles.chartSection} className="glass" data-testid="engagement-chart">
+            <div style={styles.chartSection} className="glass-light" data-testid="engagement-chart">
               <h2 style={styles.chartTitle}>Engagement Overview</h2>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
-                  <XAxis dataKey="name" stroke="#A8B3CF" />
-                  <YAxis stroke="#A8B3CF" />
-                  <Tooltip contentStyle={{background: '#1A1F2E', border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '8px'}} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.05)" />
+                  <XAxis dataKey="name" stroke="#374151" />
+                  <YAxis stroke="#374151" />
+                  <Tooltip contentStyle={{background: '#ffffff', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '8px', color: '#111827'}} />
                   <Line type="monotone" dataKey="engagement" stroke="#4F9CF9" strokeWidth={2} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
 
-            <div style={styles.chartSection} className="glass" data-testid="likes-comments-chart">
+            <div style={styles.chartSection} className="glass-light" data-testid="likes-comments-chart">
               <h2 style={styles.chartTitle}>Likes & Comments</h2>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
-                  <XAxis dataKey="name" stroke="#A8B3CF" />
-                  <YAxis stroke="#A8B3CF" />
-                  <Tooltip contentStyle={{background: '#1A1F2E', border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '8px'}} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.05)" />
+                  <XAxis dataKey="name" stroke="#374151" />
+                  <YAxis stroke="#374151" />
+                  <Tooltip contentStyle={{background: '#ffffff', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '8px', color: '#111827'}} />
                   <Bar dataKey="likes" fill="#4F9CF9" radius={[8, 8, 0, 0]} />
                   <Bar dataKey="comments" fill="#FF6B9D" radius={[8, 8, 0, 0]} />
                 </BarChart>
@@ -82,7 +81,7 @@ const styles = {
   container: {
     display: 'flex',
     minHeight: '100vh',
-    background: '#0A0F1C'
+    background: '#F9FAFB' // light background
   },
   content: {
     flex: 1,
@@ -96,21 +95,26 @@ const styles = {
   title: {
     fontSize: '36px',
     fontWeight: '700',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '8px'
   },
   subtitle: {
     fontSize: '16px',
-    color: '#A8B3CF'
+    color: '#6B7280'
   },
   chartSection: {
     padding: '32px',
-    marginBottom: '32px'
+    marginBottom: '32px',
+    borderRadius: '16px',
+    background: 'rgba(255,255,255,0.9)',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+    backdropFilter: 'blur(12px)',
+    transition: 'all 0.3s'
   },
   chartTitle: {
     fontSize: '20px',
     fontWeight: '600',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '24px'
   }
 };

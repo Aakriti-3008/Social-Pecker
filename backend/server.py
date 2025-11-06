@@ -285,10 +285,15 @@ async def get_scheduled_content(user_id: str):
 # ==================== APP SETUP ====================
 app.include_router(api_router)
 
+app = FastAPI(lifespan=lifespan)
+
+origins_env = os.environ.get('CORS_ORIGINS')
+allow_origins = origins_env.split(',') if origins_env else []
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_origins=allow_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

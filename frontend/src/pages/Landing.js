@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
+import GetStartedSection from '../pages/GetStartedSection';
+import BenefitsSection from './BenifitsSection';
 import { ArrowRight, TrendingUp, Zap, Calendar, Target, BarChart3, Sparkles, Users, Heart, Eye, Play, Check, Star } from 'lucide-react';
+import ToolsList from './ToolsList';
 
 const Landing = () => {
   const navigate = useNavigate();
@@ -9,7 +12,6 @@ const Landing = () => {
   const [activeFeature, setActiveFeature] = useState(0);
 
   const handleGetStarted = () => {
-    // Simulate Instagram OAuth
     localStorage.setItem('user_id', 'demo_user_123');
     localStorage.setItem('instagram_username', 'demo_user');
     navigate('/dashboard');
@@ -72,7 +74,7 @@ const Landing = () => {
     {
       title: "AI-Powered Script Generation",
       description: "Analyze any creator's style and generate scripts that match their tone",
-      image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop"
+      image: "https://screenapp.io/assets/content/AI-Instagram-post-generatoR-5.webp"
     },
     {
       title: "Real-Time Trending Content",
@@ -136,9 +138,10 @@ const Landing = () => {
       <nav style={styles.nav} data-testid="landing-nav">
         <div style={styles.navContent}>
           <div style={styles.logoContainer}>
-            <img src="/logo.png" alt="SocialPecker" style={styles.logo} data-testid="brand-logo" />
+            <img src="/logoimg.png" alt="SocialPecker" style={styles.logo} data-testid="brand-logo" />
             <span style={styles.brandName} data-testid="brand-name">SocialPecker</span>
           </div>
+          
           <Button 
             onClick={handleGetStarted} 
             style={styles.navButton}
@@ -152,10 +155,10 @@ const Landing = () => {
       {/* Hero Section */}
       <section style={styles.hero} data-testid="hero-section">
         <div style={styles.heroContent}>
-          <div style={styles.badge}>
+          {/* <div style={styles.badge}>
             <Sparkles className="w-4 h-4" style={{color: '#4F9CF9'}} />
             <span>Trusted by 50K+ Instagram Creators</span>
-          </div>
+          </div> */}
           <h1 style={styles.heroTitle} data-testid="hero-title">
             Grow Your Instagram
             <br />
@@ -221,7 +224,7 @@ const Landing = () => {
           </div>
           
           {/* Floating Stats */}
-          <div style={styles.floatingStats}>
+          {/* <div style={styles.floatingStats}>
             <div style={styles.floatingCard1} className="glass">
               <TrendingUp className="w-8 h-8" style={{color: '#4F9CF9'}} />
               <div>
@@ -236,24 +239,11 @@ const Landing = () => {
                 <div style={styles.floatLabel}>Avg. Rate</div>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
-
-      {/* Benefits Section */}
-      <section style={styles.benefitsSection} data-testid="benefits-section">
-        <div style={styles.benefitsContent}>
-          <h2 style={styles.sectionTitle}>Why Creators Choose SocialPecker</h2>
-          <div style={styles.benefitsGrid}>
-            {benefits.map((benefit, index) => (
-              <div key={index} style={styles.benefitItem} data-testid={`benefit-${index}`}>
-                <Check className="w-5 h-5" style={{color: '#4F9CF9', flexShrink: 0}} />
-                <span>{benefit}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ToolsList/>
+      <BenefitsSection />
 
       {/* Features Section */}
       <section id="features" style={styles.features} data-testid="features-section">
@@ -276,7 +266,7 @@ const Landing = () => {
       </section>
 
       {/* Getting Started Section */}
-      <section style={styles.stepsSection} data-testid="getting-started-section">
+      {/* <section style={styles.stepsSection} data-testid="getting-started-section">
         <h2 style={styles.sectionTitle} data-testid="getting-started-title">
           Get Started in Minutes
         </h2>
@@ -305,7 +295,10 @@ const Landing = () => {
             START YOUR INSTAGRAM GROWTH
           </Button>
         </div>
-      </section>
+      </section> */}
+
+<GetStartedSection />
+
 
       {/* Footer */}
       <footer style={styles.footer} data-testid="footer">
@@ -324,7 +317,7 @@ const Landing = () => {
 const styles = {
   container: {
     minHeight: '100vh',
-    background: '#0A0F1C',
+    background: '#FFFFFF',
     position: 'relative',
     overflow: 'hidden'
   },
@@ -336,7 +329,7 @@ const styles = {
     bottom: 0,
     overflow: 'hidden',
     zIndex: 0,
-    opacity: 0.4
+    opacity: 0.3
   },
   blob1: {
     position: 'absolute',
@@ -344,7 +337,7 @@ const styles = {
     left: '-10%',
     width: '600px',
     height: '600px',
-    background: 'radial-gradient(circle, rgba(79, 156, 249, 0.3) 0%, transparent 70%)',
+    background: 'radial-gradient(circle, rgba(79, 156, 249, 0.15) 0%, transparent 70%)',
     borderRadius: '50%',
     filter: 'blur(60px)',
     animation: 'float 20s ease-in-out infinite'
@@ -355,7 +348,7 @@ const styles = {
     right: '-10%',
     width: '700px',
     height: '700px',
-    background: 'radial-gradient(circle, rgba(157, 80, 255, 0.3) 0%, transparent 70%)',
+    background: 'radial-gradient(circle, rgba(157, 80, 255, 0.15) 0%, transparent 70%)',
     borderRadius: '50%',
     filter: 'blur(60px)',
     animation: 'float 25s ease-in-out infinite reverse'
@@ -366,7 +359,7 @@ const styles = {
     left: '30%',
     width: '500px',
     height: '500px',
-    background: 'radial-gradient(circle, rgba(255, 107, 157, 0.25) 0%, transparent 70%)',
+    background: 'radial-gradient(circle, rgba(255, 107, 157, 0.12) 0%, transparent 70%)',
     borderRadius: '50%',
     filter: 'blur(60px)',
     animation: 'float 30s ease-in-out infinite'
@@ -377,9 +370,9 @@ const styles = {
     left: 0,
     right: 0,
     zIndex: 1000,
-    background: 'rgba(10, 15, 28, 0.95)',
+    background: 'rgba(255, 255, 255, 0.95)',
     backdropFilter: 'blur(20px)',
-    borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+    borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
     padding: '20px 0'
   },
   navContent: {
@@ -396,14 +389,15 @@ const styles = {
     gap: '12px'
   },
   logo: {
-    height: '40px',
-    width: '40px',
+    height: '80px',
+    width: '80px',
     objectFit: 'contain'
   },
   brandName: {
     fontSize: '24px',
+    marginLeft:'-27px',
     fontWeight: '700',
-    color: '#E8EDF4',
+    color: '#1F2937',
     fontFamily: 'Space Grotesk, sans-serif'
   },
   navButton: {
@@ -445,20 +439,19 @@ const styles = {
     color: '#4F9CF9',
     fontSize: '14px',
     fontWeight: '500',
-    width: 'fit-content',
-    animation: 'pulse 2s ease-in-out infinite'
+    width: 'fit-content'
   },
   heroTitle: {
     fontSize: '64px',
     lineHeight: '1.1',
     fontWeight: '700',
-    color: '#E8EDF4',
+    color: '#1F2937',
     letterSpacing: '-0.02em'
   },
   heroSubtitle: {
     fontSize: '20px',
     lineHeight: '1.7',
-    color: '#A8B3CF',
+    color: '#4B5563',
     maxWidth: '540px'
   },
   statsBar: {
@@ -486,12 +479,12 @@ const styles = {
   statValue: {
     fontSize: '20px',
     fontWeight: '700',
-    color: '#E8EDF4',
+    color: '#1F2937',
     lineHeight: '1'
   },
   statLabel: {
     fontSize: '12px',
-    color: '#A8B3CF',
+    color: '#6B7280',
     marginTop: '4px'
   },
   heroButtons: {
@@ -514,13 +507,13 @@ const styles = {
     boxShadow: '0 4px 20px rgba(79, 156, 249, 0.3)'
   },
   secondaryButton: {
-    background: 'rgba(255, 255, 255, 0.1)',
-    color: 'white',
+    background: 'rgba(0, 0, 0, 0.05)',
+    color: '#1F2937',
     borderRadius: '50px',
     padding: '14px 32px',
     fontWeight: '600',
     fontSize: '16px',
-    border: '1px solid rgba(255, 255, 255, 0.2)',
+    border: '1px solid rgba(0,0,0,0.1)',
     cursor: 'pointer'
   },
   heroVisual: {
@@ -537,8 +530,8 @@ const styles = {
   },
   showcaseCard: {
     position: 'absolute',
-    top: '50%',
-    left: '50%',
+    top: '20%',
+    // left: '50%',
     transform: 'translate(-50%, -50%)',
     width: '100%',
     maxWidth: '500px',
@@ -554,18 +547,18 @@ const styles = {
   },
   showcaseContent: {
     padding: '24px',
-    background: 'rgba(10, 15, 28, 0.6)',
-    backdropFilter: 'blur(20px)'
+    background: 'rgba(255,255,255,0.9)',
+    backdropFilter: 'blur(10px)'
   },
   showcaseTitle: {
     fontSize: '20px',
     fontWeight: '600',
-    color: '#E8EDF4',
+    color: '#1F2937',
     marginBottom: '8px'
   },
   showcaseDesc: {
     fontSize: '14px',
-    color: '#A8B3CF',
+    color: '#4B5563',
     lineHeight: '1.5'
   },
   floatingStats: {
@@ -582,7 +575,10 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '16px',
-    animation: 'float 4s ease-in-out infinite'
+    animation: 'float 4s ease-in-out infinite',
+    background: 'rgba(255,255,255,0.9)',
+    borderRadius: '16px',
+    boxShadow: '0 8px 20px rgba(0,0,0,0.08)'
   },
   floatingCard2: {
     position: 'absolute',
@@ -592,17 +588,20 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '16px',
-    animation: 'float 5s ease-in-out infinite reverse'
+    animation: 'float 5s ease-in-out infinite reverse',
+    background: 'rgba(255,255,255,0.9)',
+    borderRadius: '16px',
+    boxShadow: '0 8px 20px rgba(0,0,0,0.08)'
   },
   floatValue: {
     fontSize: '24px',
     fontWeight: '700',
-    color: '#E8EDF4',
+    color: '#1F2937',
     lineHeight: '1'
   },
   floatLabel: {
     fontSize: '12px',
-    color: '#A8B3CF',
+    color: '#6B7280',
     marginTop: '4px'
   },
   benefitsSection: {
@@ -627,11 +626,11 @@ const styles = {
     alignItems: 'center',
     gap: '12px',
     padding: '16px 20px',
-    background: 'rgba(255, 255, 255, 0.03)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+    background: 'rgba(243, 244, 246, 0.7)',
+    border: '1px solid rgba(209, 213, 219, 0.5)',
     borderRadius: '12px',
     fontSize: '15px',
-    color: '#E8EDF4',
+    color: '#1F2937',
     textAlign: 'left',
     transition: 'all 0.3s',
     cursor: 'default'
@@ -648,13 +647,13 @@ const styles = {
     fontWeight: '700',
     textAlign: 'center',
     marginBottom: '16px',
-    color: '#E8EDF4',
+    color: '#1F2937',
     letterSpacing: '-0.02em'
   },
   sectionSubtitle: {
     fontSize: '18px',
     textAlign: 'center',
-    color: '#A8B3CF',
+    color: '#4B5563',
     marginBottom: '60px',
     maxWidth: '600px',
     margin: '0 auto 60px'
@@ -671,7 +670,10 @@ const styles = {
     gap: '16px',
     position: 'relative',
     overflow: 'hidden',
-    transition: 'all 0.3s'
+    transition: 'all 0.3s',
+    background: 'rgba(255,255,255,0.9)',
+    borderRadius: '16px',
+    boxShadow: '0 8px 20px rgba(0,0,0,0.08)'
   },
   featureIcon: {
     marginBottom: '8px',
@@ -680,12 +682,12 @@ const styles = {
   featureTitle: {
     fontSize: '22px',
     fontWeight: '600',
-    color: '#E8EDF4',
+    color: '#1F2937',
     marginBottom: '8px'
   },
   featureDesc: {
     fontSize: '15px',
-    color: '#A8B3CF',
+    color: '#4B5563',
     lineHeight: '1.7'
   },
   stepsSection: {
@@ -696,7 +698,7 @@ const styles = {
   stepsSubtitle: {
     fontSize: '18px',
     textAlign: 'center',
-    color: '#A8B3CF',
+    color: '#4B5563',
     marginBottom: '60px',
     lineHeight: '1.6',
     maxWidth: '800px',
@@ -711,7 +713,10 @@ const styles = {
     padding: '32px',
     display: 'flex',
     gap: '24px',
-    alignItems: 'center'
+    alignItems: 'center',
+    background: 'rgba(255,255,255,0.9)',
+    borderRadius: '16px',
+    boxShadow: '0 8px 20px rgba(0,0,0,0.08)'
   },
   stepNumber: {
     width: '60px',
@@ -732,12 +737,12 @@ const styles = {
   stepTitle: {
     fontSize: '22px',
     fontWeight: '600',
-    color: '#E8EDF4',
+    color: '#1F2937',
     marginBottom: '8px'
   },
   stepDesc: {
     fontSize: '16px',
-    color: '#A8B3CF',
+    color: '#4B5563',
     lineHeight: '1.5'
   },
   ctaContainer: {
@@ -746,9 +751,10 @@ const styles = {
     marginTop: '60px'
   },
   footer: {
-    borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+    borderTop: '1px solid rgba(0,0,0,0.08)',
     padding: '40px 24px',
-    marginTop: '80px'
+    marginTop: '80px',
+    background: '#F9FAFB'
   },
   footerContent: {
     maxWidth: '1200px',
@@ -770,10 +776,10 @@ const styles = {
   footerBrandName: {
     fontSize: '18px',
     fontWeight: '600',
-    color: '#E8EDF4'
+    color: '#1F2937'
   },
   footerText: {
-    color: '#A8B3CF',
+    color: '#6B7280',
     fontSize: '14px'
   }
 };

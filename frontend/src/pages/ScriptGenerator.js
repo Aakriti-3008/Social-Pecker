@@ -56,7 +56,7 @@ const ScriptGenerator = () => {
         </div>
 
         <div style={styles.formGrid}>
-          <div style={styles.formSection} className="glass" data-testid="input-form">
+          <div style={styles.formSection} className="glass-light" data-testid="input-form">
             <h2 style={styles.sectionTitle}>Script Details</h2>
             
             <div style={styles.formGroup}>
@@ -134,7 +134,7 @@ const ScriptGenerator = () => {
             </Button>
           </div>
 
-          <div style={styles.outputSection} className="glass" data-testid="output-section">
+          <div style={styles.outputSection} className="glass-light" data-testid="output-section">
             <h2 style={styles.sectionTitle}>Generated Script</h2>
             {generatedScript ? (
               <Textarea 
@@ -160,7 +160,7 @@ const styles = {
   container: {
     display: 'flex',
     minHeight: '100vh',
-    background: '#0A0F1C'
+    background: '#F9FAFB' // light background
   },
   content: {
     flex: 1,
@@ -174,14 +174,14 @@ const styles = {
   title: {
     fontSize: '36px',
     fontWeight: '700',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '8px',
     display: 'flex',
     alignItems: 'center'
   },
   subtitle: {
     fontSize: '16px',
-    color: '#A8B3CF'
+    color: '#6B7280'
   },
   formGrid: {
     display: 'grid',
@@ -189,17 +189,27 @@ const styles = {
     gap: '32px'
   },
   formSection: {
-    padding: '32px'
+    padding: '32px',
+    borderRadius: '16px',
+    background: 'rgba(255,255,255,0.9)',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+    backdropFilter: 'blur(12px)',
+    transition: 'all 0.3s'
   },
   outputSection: {
     padding: '32px',
     display: 'flex',
-    flexDirection: 'column'
+    flexDirection: 'column',
+    borderRadius: '16px',
+    background: 'rgba(255,255,255,0.9)',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+    backdropFilter: 'blur(12px)',
+    transition: 'all 0.3s'
   },
   sectionTitle: {
     fontSize: '20px',
     fontWeight: '600',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '24px'
   },
   formGroup: {
@@ -213,30 +223,30 @@ const styles = {
   label: {
     fontSize: '14px',
     fontWeight: '500',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '8px',
     display: 'block'
   },
   input: {
     width: '100%',
     padding: '12px 16px',
-    background: 'rgba(255, 255, 255, 0.05)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+    background: '#FFFFFF',
+    border: '1px solid #D1D5DB',
     borderRadius: '12px',
-    color: '#E8EDF4',
+    color: '#111827',
     fontSize: '14px'
   },
   select: {
     width: '100%',
-    background: 'rgba(255, 255, 255, 0.05)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+    background: '#FFFFFF',
+    border: '1px solid #D1D5DB',
     borderRadius: '12px',
-    color: '#E8EDF4'
+    color: '#111827'
   },
   generateButton: {
     width: '100%',
     padding: '14px',
-    background: 'linear-gradient(135deg, #4F9CF9 0%, #3B82F6 100%)',
+    background: '#4F9CF9',
     color: 'white',
     borderRadius: '12px',
     fontWeight: '600',
@@ -250,10 +260,10 @@ const styles = {
     flex: 1,
     minHeight: '400px',
     padding: '16px',
-    background: 'rgba(255, 255, 255, 0.03)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+    background: '#F3F4F6',
+    border: '1px solid #D1D5DB',
     borderRadius: '12px',
-    color: '#E8EDF4',
+    color: '#111827',
     fontSize: '14px',
     lineHeight: '1.6',
     resize: 'none'
@@ -268,7 +278,7 @@ const styles = {
     minHeight: '400px'
   },
   emptyText: {
-    color: '#A8B3CF',
+    color: '#6B7280',
     fontSize: '14px'
   }
 };

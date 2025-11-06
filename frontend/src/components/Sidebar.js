@@ -23,7 +23,7 @@ const Sidebar = () => {
   return (
     <aside style={styles.sidebar} data-testid="sidebar">
       <div style={styles.logo} data-testid="sidebar-logo">
-        <img src="/logo.png" alt="SocialPecker" style={styles.logoImage} />
+        <img src="/logoimg.png" alt="SocialPecker" style={styles.logoImage} />
         <span style={styles.logoText}>SocialPecker</span>
       </div>
 
@@ -36,11 +36,11 @@ const Sidebar = () => {
               onClick={() => navigate(item.path)}
               style={{
                 ...styles.navItem,
-                ...(isActive ? styles.navItemActive : {})
+                ...(isActive ? styles.navItemActive : {}),
               }}
               data-testid={item.testId}
             >
-              <span style={isActive ? {color: '#4F9CF9'} : {}}>{item.icon}</span>
+              <span style={isActive ? { color: '#4F9CF9' } : { color: '#374151' }}>{item.icon}</span>
               <span style={styles.navLabel}>{item.label}</span>
             </div>
           );
@@ -53,7 +53,7 @@ const Sidebar = () => {
           style={styles.logoutButton}
           data-testid="logout-btn"
         >
-          <LogOut className="w-5 h-5" />
+          <LogOut className="w-5 h-5" style={{ color: '#EF4444' }} />
           <span>Logout</span>
         </div>
       </div>
@@ -68,36 +68,40 @@ const styles = {
     top: 0,
     bottom: 0,
     width: '280px',
-    background: 'linear-gradient(180deg, #0F1419 0%, #1A1F2E 100%)',
-    borderRight: '1px solid rgba(255, 255, 255, 0.1)',
+    background: 'rgba(255, 255, 255, 0.85)',
+    backdropFilter: 'blur(12px)',
+    borderRight: '1px solid rgba(0, 0, 0, 0.05)',
     display: 'flex',
     flexDirection: 'column',
     padding: '24px 0',
-    zIndex: 100
+    zIndex: 100,
+    boxShadow: '2px 0 12px rgba(0,0,0,0.04)',
+    transition: 'all 0.3s ease-in-out'
   },
   logo: {
     display: 'flex',
     alignItems: 'center',
-    gap: '12px',
+    gap: '8px', 
     padding: '0 24px',
-    marginBottom: '40px'
+    marginBottom: '20px'
   },
   logoImage: {
-    height: '40px',
-    width: '40px',
+    height: '80px', 
+    width: '80px',  
     objectFit: 'contain'
   },
   logoText: {
     fontSize: '22px',
+    marginLeft: '-27px',
     fontWeight: '700',
-    color: '#E8EDF4',
+    color: '#111827',
     fontFamily: 'Space Grotesk, sans-serif'
   },
   nav: {
     flex: 1,
     display: 'flex',
     flexDirection: 'column',
-    gap: '4px',
+    gap: '6px',
     padding: '0 16px',
     overflowY: 'auto'
   },
@@ -107,18 +111,21 @@ const styles = {
     gap: '12px',
     padding: '14px 16px',
     borderRadius: '12px',
-    color: '#A8B3CF',
+    color: '#6B7280',
     cursor: 'pointer',
-    transition: 'background 0.2s, color 0.2s',
+    transition: 'all 0.2s ease',
     fontSize: '15px',
-    fontWeight: '500'
+    fontWeight: '500',
+    background: 'rgba(255, 255, 255, 0.2)',
   },
   navItemActive: {
-    background: 'rgba(79, 156, 249, 0.1)',
-    color: '#4F9CF9'
+    background: 'rgba(79, 156, 249, 0.15)',
+    color: '#4F9CF9',
+    boxShadow: '0 2px 10px rgba(79, 156, 249, 0.2)'
   },
   navLabel: {
-    flex: 1
+    flex: 1,
+    color: 'inherit'
   },
   bottom: {
     padding: '0 24px',
@@ -130,13 +137,15 @@ const styles = {
     gap: '12px',
     padding: '14px 16px',
     borderRadius: '12px',
-    color: '#FF6B9D',
+    color: '#EF4444',
     cursor: 'pointer',
-    transition: 'background 0.2s',
+    transition: 'all 0.2s ease',
     fontSize: '15px',
     fontWeight: '500',
-    background: 'rgba(255, 107, 157, 0.1)'
+    background: 'rgba(254, 202, 202, 0.15)',
+    backdropFilter: 'blur(8px)'
   }
 };
+
 
 export default Sidebar;

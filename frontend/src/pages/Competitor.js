@@ -48,7 +48,7 @@ const Competitor = () => {
           </p>
         </div>
 
-        <div style={styles.searchSection} className="glass" data-testid="search-section">
+        <div style={styles.searchSection} className="glass-light" data-testid="search-section">
           <div style={styles.searchForm}>
             <Label htmlFor="username" style={styles.label}>Instagram Username</Label>
             <div style={styles.searchRow}>
@@ -77,29 +77,29 @@ const Competitor = () => {
         {analysis && (
           <div style={styles.resultsSection} data-testid="results-section">
             <div style={styles.resultsGrid}>
-              <div style={styles.statCard} className="glass" data-testid="followers-card">
+              <div style={styles.statCard} className="glass-light" data-testid="followers-card">
                 <div style={styles.statLabel}>Followers</div>
                 <div style={styles.statValue}>{analysis.followers.toLocaleString()}</div>
               </div>
 
-              <div style={styles.statCard} className="glass" data-testid="engagement-card">
+              <div style={styles.statCard} className="glass-light" data-testid="engagement-card">
                 <div style={styles.statLabel}>Engagement Rate</div>
                 <div style={styles.statValue}>{analysis.engagement_rate}%</div>
               </div>
 
-              <div style={styles.statCard} className="glass" data-testid="likes-card">
+              <div style={styles.statCard} className="glass-light" data-testid="likes-card">
                 <div style={styles.statLabel}>Avg. Likes</div>
                 <div style={styles.statValue}>{analysis.avg_likes.toLocaleString()}</div>
               </div>
 
-              <div style={styles.statCard} className="glass" data-testid="posting-card">
+              <div style={styles.statCard} className="glass-light" data-testid="posting-card">
                 <div style={styles.statLabel}>Posting Frequency</div>
                 <div style={styles.statValue}>{analysis.posting_frequency}</div>
               </div>
             </div>
 
             <div style={styles.detailsSection}>
-              <div style={styles.detailCard} className="glass" data-testid="content-types">
+              <div style={styles.detailCard} className="glass-light" data-testid="content-types">
                 <h3 style={styles.detailTitle}>Top Content Types</h3>
                 <div style={styles.detailList}>
                   {analysis.top_content_types.map((type, index) => (
@@ -108,7 +108,7 @@ const Competitor = () => {
                 </div>
               </div>
 
-              <div style={styles.detailCard} className="glass" data-testid="hashtags">
+              <div style={styles.detailCard} className="glass-light" data-testid="hashtags">
                 <h3 style={styles.detailTitle}>Top Hashtags</h3>
                 <div style={styles.hashtagList}>
                   {analysis.top_hashtags.map((tag, index) => (
@@ -117,7 +117,7 @@ const Competitor = () => {
                 </div>
               </div>
 
-              <div style={styles.detailCard} className="glass" data-testid="post-times">
+              <div style={styles.detailCard} className="glass-light" data-testid="post-times">
                 <h3 style={styles.detailTitle}>Best Post Times</h3>
                 <div style={styles.detailList}>
                   {analysis.best_post_times.map((time, index) => (
@@ -127,7 +127,7 @@ const Competitor = () => {
               </div>
             </div>
 
-            <div style={styles.trendCard} className="glass" data-testid="growth-trend">
+            <div style={styles.trendCard} className="glass-light" data-testid="growth-trend">
               <TrendingUp className="w-6 h-6" style={{color: '#4F9CF9'}} />
               <div>
                 <div style={styles.trendLabel}>Growth Trend</div>
@@ -145,7 +145,7 @@ const styles = {
   container: {
     display: 'flex',
     minHeight: '100vh',
-    background: '#0A0F1C'
+    background: '#F9FAFB'
   },
   content: {
     flex: 1,
@@ -159,18 +159,22 @@ const styles = {
   title: {
     fontSize: '36px',
     fontWeight: '700',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '8px',
     display: 'flex',
     alignItems: 'center'
   },
   subtitle: {
     fontSize: '16px',
-    color: '#A8B3CF'
+    color: '#6B7280'
   },
   searchSection: {
     padding: '32px',
-    marginBottom: '32px'
+    marginBottom: '32px',
+    borderRadius: '16px',
+    background: 'rgba(255,255,255,0.9)',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+    backdropFilter: 'blur(12px)'
   },
   searchForm: {
     maxWidth: '600px'
@@ -178,7 +182,7 @@ const styles = {
   label: {
     fontSize: '14px',
     fontWeight: '500',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '12px',
     display: 'block'
   },
@@ -189,17 +193,21 @@ const styles = {
   input: {
     flex: 1,
     padding: '12px 16px',
-    background: 'rgba(255, 255, 255, 0.05)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+    background: '#FFFFFF',
+    border: '1px solid #D1D5DB',
     borderRadius: '12px',
-    color: '#E8EDF4',
+    color: '#111827',
     fontSize: '14px'
   },
   searchButton: {
     padding: '12px 24px',
     display: 'flex',
     alignItems: 'center',
-    borderRadius: '12px'
+    borderRadius: '12px',
+    background: '#FF6B9D',
+    color: '#FFFFFF',
+    border: 'none',
+    cursor: 'pointer'
   },
   resultsSection: {
     display: 'flex',
@@ -213,17 +221,21 @@ const styles = {
   },
   statCard: {
     padding: '24px',
-    textAlign: 'center'
+    textAlign: 'center',
+    borderRadius: '16px',
+    background: 'rgba(255,255,255,0.9)',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+    backdropFilter: 'blur(12px)'
   },
   statLabel: {
     fontSize: '14px',
-    color: '#A8B3CF',
+    color: '#6B7280',
     marginBottom: '8px'
   },
   statValue: {
     fontSize: '28px',
     fontWeight: '700',
-    color: '#E8EDF4'
+    color: '#111827'
   },
   detailsSection: {
     display: 'grid',
@@ -231,12 +243,16 @@ const styles = {
     gap: '24px'
   },
   detailCard: {
-    padding: '24px'
+    padding: '24px',
+    borderRadius: '16px',
+    background: 'rgba(255,255,255,0.9)',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+    backdropFilter: 'blur(12px)'
   },
   detailTitle: {
     fontSize: '18px',
     fontWeight: '600',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '16px'
   },
   detailList: {
@@ -246,10 +262,10 @@ const styles = {
   },
   detailItem: {
     fontSize: '14px',
-    color: '#A8B3CF',
+    color: '#4B5563',
     padding: '8px',
-    background: 'rgba(255, 255, 255, 0.03)',
-    borderRadius: '8px'
+    borderRadius: '8px',
+    background: '#F3F4F6'
   },
   hashtagList: {
     display: 'flex',
@@ -268,11 +284,15 @@ const styles = {
     padding: '24px',
     display: 'flex',
     alignItems: 'center',
-    gap: '16px'
+    gap: '16px',
+    borderRadius: '16px',
+    background: 'rgba(255,255,255,0.9)',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+    backdropFilter: 'blur(12px)'
   },
   trendLabel: {
     fontSize: '14px',
-    color: '#A8B3CF',
+    color: '#6B7280',
     marginBottom: '4px'
   },
   trendValue: {

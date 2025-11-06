@@ -51,14 +51,16 @@ const Dashboard = () => {
         <div style={styles.header}>
           <div>
             <h1 style={styles.title} data-testid="dashboard-title">Dashboard</h1>
-            <p style={styles.subtitle} data-testid="dashboard-subtitle">Welcome back! Here's your Instagram performance</p>
+            <p style={styles.subtitle} data-testid="dashboard-subtitle">
+              Welcome back! Here's your Instagram performance
+            </p>
           </div>
         </div>
 
         {/* Stats Grid */}
         <div style={styles.statsGrid} data-testid="stats-grid">
           <div style={styles.statCard} className="glass card-hover" data-testid="followers-stat">
-            <div style={styles.statIcon} style={{background: 'linear-gradient(135deg, #4F9CF9 0%, #3B82F6 100%)'}}>
+            <div style={{ ...styles.statIcon, background: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)' }}>
               <Users className="w-6 h-6" />
             </div>
             <div style={styles.statContent}>
@@ -69,7 +71,7 @@ const Dashboard = () => {
           </div>
 
           <div style={styles.statCard} className="glass card-hover" data-testid="engagement-stat">
-            <div style={styles.statIcon} style={{background: 'linear-gradient(135deg, #FF6B9D 0%, #E91E63 100%)'}}>
+            <div style={{ ...styles.statIcon, background: 'linear-gradient(135deg, #E91E63 0%, #FF6B9D 100%)' }}>
               <Heart className="w-6 h-6" />
             </div>
             <div style={styles.statContent}>
@@ -80,7 +82,7 @@ const Dashboard = () => {
           </div>
 
           <div style={styles.statCard} className="glass card-hover" data-testid="posts-stat">
-            <div style={styles.statIcon} style={{background: 'linear-gradient(135deg, #9D50FF 0%, #7B68EE 100%)'}}>
+            <div style={{ ...styles.statIcon, background: 'linear-gradient(135deg, #9D50FF 0%, #7B68EE 100%)' }}>
               <TrendingUp className="w-6 h-6" />
             </div>
             <div style={styles.statContent}>
@@ -91,7 +93,7 @@ const Dashboard = () => {
           </div>
 
           <div style={styles.statCard} className="glass card-hover" data-testid="likes-stat">
-            <div style={styles.statIcon} style={{background: 'linear-gradient(135deg, #FFC107 0%, #FF9800 100%)'}}>
+            <div style={{ ...styles.statIcon, background: 'linear-gradient(135deg, #FF9800 0%, #FFC107 100%)' }}>
               <Eye className="w-6 h-6" />
             </div>
             <div style={styles.statContent}>
@@ -106,35 +108,35 @@ const Dashboard = () => {
         <div style={styles.quickActions} data-testid="quick-actions">
           <h2 style={styles.sectionTitle}>Quick Actions</h2>
           <div style={styles.actionsGrid}>
-            <div 
-              style={styles.actionCard} 
-              className="glass card-hover" 
+            <div
+              style={styles.actionCard}
+              className="glass card-hover"
               onClick={() => navigate('/script-generator')}
               data-testid="action-script-generator"
             >
-              <Target className="w-8 h-8" style={{color: '#4F9CF9'}} />
+              <Target className="w-8 h-8" style={{ color: '#3B82F6' }} />
               <h3 style={styles.actionTitle}>Generate Reel Script</h3>
               <p style={styles.actionDesc}>AI-powered scripts based on top creators</p>
             </div>
 
-            <div 
-              style={styles.actionCard} 
-              className="glass card-hover" 
+            <div
+              style={styles.actionCard}
+              className="glass card-hover"
               onClick={() => navigate('/caption-generator')}
               data-testid="action-caption-generator"
             >
-              <MessageCircle className="w-8 h-8" style={{color: '#FF6B9D'}} />
+              <MessageCircle className="w-8 h-8" style={{ color: '#E91E63' }} />
               <h3 style={styles.actionTitle}>Create Captions</h3>
               <p style={styles.actionDesc}>Engaging captions with hashtags</p>
             </div>
 
-            <div 
-              style={styles.actionCard} 
-              className="glass card-hover" 
+            <div
+              style={styles.actionCard}
+              className="glass card-hover"
               onClick={() => navigate('/trending')}
               data-testid="action-trending"
             >
-              <TrendingUp className="w-8 h-8" style={{color: '#9D50FF'}} />
+              <TrendingUp className="w-8 h-8" style={{ color: '#9D50FF' }} />
               <h3 style={styles.actionTitle}>Trending Content</h3>
               <p style={styles.actionDesc}>Discover what's viral right now</p>
             </div>
@@ -160,44 +162,50 @@ const styles = {
   container: {
     display: 'flex',
     minHeight: '100vh',
-    background: '#0A0F1C'
+    background: '#F5F7FA', // light neutral background
   },
   content: {
     flex: 1,
     padding: '40px',
     marginLeft: '280px',
-    overflowY: 'auto'
+    overflowY: 'auto',
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: '24px',
+    boxShadow: '0 0 20px rgba(0,0,0,0.05)',
   },
   header: {
-    marginBottom: '40px'
+    marginBottom: '40px',
   },
   title: {
     fontSize: '36px',
     fontWeight: '700',
-    color: '#E8EDF4',
-    marginBottom: '8px'
+    color: '#1E293B',
+    marginBottom: '8px',
   },
   subtitle: {
     fontSize: '16px',
-    color: '#A8B3CF'
+    color: '#64748B',
   },
   loading: {
     textAlign: 'center',
     fontSize: '18px',
-    color: '#A8B3CF',
-    padding: '60px'
+    color: '#64748B',
+    padding: '60px',
   },
   statsGrid: {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
     gap: '24px',
-    marginBottom: '48px'
+    marginBottom: '48px',
   },
   statCard: {
     padding: '24px',
     display: 'flex',
     gap: '16px',
-    alignItems: 'flex-start'
+    alignItems: 'flex-start',
+    background: '#FFFFFF',
+    borderRadius: '16px',
+    boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
   },
   statIcon: {
     width: '56px',
@@ -207,77 +215,84 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     color: 'white',
-    flexShrink: 0
+    flexShrink: 0,
   },
   statContent: {
-    flex: 1
+    flex: 1,
   },
   statLabel: {
     fontSize: '14px',
-    color: '#A8B3CF',
-    marginBottom: '8px'
+    color: '#64748B',
+    marginBottom: '8px',
   },
   statValue: {
     fontSize: '28px',
     fontWeight: '700',
-    color: '#E8EDF4',
-    marginBottom: '4px'
+    color: '#1E293B',
+    marginBottom: '4px',
   },
   statGrowth: {
     fontSize: '13px',
-    color: '#4F9CF9'
+    color: '#3B82F6',
   },
   quickActions: {
-    marginBottom: '48px'
+    marginBottom: '48px',
   },
   sectionTitle: {
     fontSize: '24px',
     fontWeight: '600',
-    color: '#E8EDF4',
-    marginBottom: '24px'
+    color: '#1E293B',
+    marginBottom: '24px',
   },
   actionsGrid: {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-    gap: '24px'
+    gap: '24px',
   },
   actionCard: {
     padding: '32px',
     cursor: 'pointer',
     display: 'flex',
     flexDirection: 'column',
-    gap: '12px'
+    gap: '12px',
+    background: '#FFFFFF',
+    borderRadius: '16px',
+    boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
   },
   actionTitle: {
     fontSize: '20px',
     fontWeight: '600',
-    color: '#E8EDF4'
+    color: '#1E293B',
   },
   actionDesc: {
     fontSize: '14px',
-    color: '#A8B3CF',
-    lineHeight: '1.5'
+    color: '#64748B',
+    lineHeight: '1.5',
   },
   insights: {
-    marginBottom: '48px'
+    marginBottom: '48px',
   },
   insightsCard: {
-    padding: '24px'
+    padding: '24px',
+    background: '#FFFFFF',
+    borderRadius: '16px',
+    boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
   },
   timeSlot: {
     display: 'flex',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   timeLabel: {
     fontSize: '16px',
-    color: '#A8B3CF'
+    color: '#64748B',
   },
   timeValue: {
     fontSize: '18px',
     fontWeight: '600',
-    color: '#4F9CF9'
-  }
+    color: '#3B82F6',
+  },
 };
 
 export default Dashboard;

@@ -55,7 +55,7 @@ const ContentCalendar = () => {
 
         <div style={styles.grid}>
           {/* Best Times Section */}
-          <div style={styles.card} className="glass" data-testid="best-times-section">
+          <div style={styles.card} className="glass-light" data-testid="best-times-section">
             <h2 style={styles.cardTitle}>Best Times to Post</h2>
             <div style={styles.timesGrid}>
               {bestTimes.map((time, index) => (
@@ -69,7 +69,7 @@ const ContentCalendar = () => {
           </div>
 
           {/* Scheduled Content */}
-          <div style={styles.card} className="glass" data-testid="scheduled-content">
+          <div style={styles.card} className="glass-light" data-testid="scheduled-content">
             <h2 style={styles.cardTitle}>Scheduled Posts</h2>
             {scheduledContent.length > 0 ? (
               <div style={styles.contentList}>
@@ -98,7 +98,7 @@ const styles = {
   container: {
     display: 'flex',
     minHeight: '100vh',
-    background: '#0A0F1C'
+    background: '#F9FAFB'
   },
   content: {
     flex: 1,
@@ -115,32 +115,40 @@ const styles = {
   title: {
     fontSize: '36px',
     fontWeight: '700',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '8px',
     display: 'flex',
     alignItems: 'center'
   },
   subtitle: {
     fontSize: '16px',
-    color: '#A8B3CF'
+    color: '#6B7280'
   },
   addButton: {
     display: 'flex',
     alignItems: 'center',
     padding: '12px 24px',
-    borderRadius: '12px'
+    borderRadius: '12px',
+    background: '#4F9CF9',
+    color: '#FFFFFF',
+    border: 'none',
+    cursor: 'pointer'
   },
   grid: {
     display: 'grid',
     gap: '32px'
   },
   card: {
-    padding: '32px'
+    padding: '32px',
+    borderRadius: '16px',
+    background: 'rgba(255,255,255,0.9)',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+    backdropFilter: 'blur(12px)'
   },
   cardTitle: {
     fontSize: '20px',
     fontWeight: '600',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '24px'
   },
   timesGrid: {
@@ -150,20 +158,19 @@ const styles = {
   },
   timeCard: {
     padding: '20px',
-    background: 'rgba(255, 255, 255, 0.03)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+    background: '#F3F4F6',
     borderRadius: '12px',
     textAlign: 'center'
   },
   day: {
     fontSize: '16px',
     fontWeight: '600',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '8px'
   },
   time: {
     fontSize: '14px',
-    color: '#A8B3CF',
+    color: '#6B7280',
     marginBottom: '8px'
   },
   score: {
@@ -178,8 +185,7 @@ const styles = {
   },
   contentItem: {
     padding: '16px',
-    background: 'rgba(255, 255, 255, 0.03)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+    background: '#F3F4F6',
     borderRadius: '12px'
   },
   contentType: {
@@ -191,13 +197,13 @@ const styles = {
   },
   contentCaption: {
     fontSize: '14px',
-    color: '#E8EDF4',
+    color: '#111827',
     marginBottom: '8px',
     lineHeight: '1.5'
   },
   contentTime: {
     fontSize: '12px',
-    color: '#A8B3CF'
+    color: '#6B7280'
   },
   emptyState: {
     display: 'flex',
@@ -208,7 +214,7 @@ const styles = {
     gap: '16px'
   },
   emptyText: {
-    color: '#A8B3CF',
+    color: '#6B7280',
     fontSize: '14px'
   }
 };
