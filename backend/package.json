@@ -1,15 +1,16 @@
 {
   "name": "backend",
   "packageManager": "yarn@4.4.1",
-  "type": "module",
-  "scripts": {
-    "dev": "nodemon index.js",
-    "start": "node index.js"
-  },
   "dependencies": {
     "express": "^5.1.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"
-  }
+  },
+  "type": "module",
+"scripts": {
+  "start": "node index.js",
+  "dev": "nodemon index.js"
+}
+
 }
